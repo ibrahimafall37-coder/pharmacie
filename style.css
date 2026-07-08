@@ -1,0 +1,259 @@
+/* ==========================================
+   STYLE COMPLET MODERNE - PHARMACIE PRO
+   ========================================== */
+
+:root {
+    --bg-main: #f8fafc;        /* Fond de page gris très léger style SaaS */
+    --bg-card: #ffffff;        /* Fond des blocs / cartes blanc pur */
+    --text-dark: #1e293b;      /* Couleur de texte anthracite moderne */
+    --text-muted: #64748b;     /* Texte secondaire gris */
+    --border-color: #e2e8f0;   /* Bordures fines et discrètes */
+    --color-success: #22c55e;  /* Vert pour stock OK */
+    --color-danger: #ef4444;   /* Rouge pour les alertes de rupture */
+    --bg-danger-light: #fee2e2;/* Fond rose/rouge clair pour la carte alerte */
+    --radius: 12px;            /* Coins arrondis des cartes */
+    --radius-sm: 6px;          /* Coins arrondis des boutons/badges */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-dark);
+    padding: 30px 40px;
+    line-height: 1.5;
+}
+
+/* --- Typographie --- */
+h2 {
+    font-size: 24pt;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 20px;
+}
+
+h3 {
+    font-size: 16pt;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-top: 30px;
+    margin-bottom: 15px;
+}
+
+a {
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+a:hover {
+    color: var(--text-dark);
+}
+
+/* --- Cartes d'indicateurs (KPI) --- */
+.kpi-container {
+    display: table;
+    width: 100%;
+    margin-bottom: 35px;
+    border-collapse: separate;
+    border-spacing: 20px 0;
+    margin-left: -20px;
+}
+
+.kpi-card {
+    display: table-cell;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 25px;
+    width: 33.33%;
+    vertical-align: middle;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+}
+
+.kpi-card.alert {
+    background-color: var(--bg-danger-light);
+    border-color: #fca5a5;
+}
+
+.kpi-label {
+    font-size: 10pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+    display: block;
+}
+
+.kpi-card.alert .kpi-label {
+    color: #991b1b;
+}
+
+.kpi-value {
+    font-size: 28pt;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.kpi-card.alert .kpi-value {
+    color: #991b1b;
+}
+
+/* --- Tableaux Style SaaS --- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+    margin-bottom: 30px;
+}
+
+th {
+    background-color: #f8fafc;
+    color: var(--text-muted);
+    font-size: 10pt;
+    font-weight: 600;
+    text-transform: uppercase;
+    text-align: left;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+td {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 11pt;
+    color: var(--text-dark);
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+/* --- Badges de Stock --- */
+.badge-stock {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 10pt;
+    text-align: center;
+    color: #ffffff;
+}
+
+.badge-stock.ok {
+    background-color: var(--color-success);
+}
+
+.badge-stock.danger {
+    background-color: var(--color-danger);
+}
+
+/* --- Formulaires & Boutons --- */
+form {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 30px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+label {
+    font-size: 10pt;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    display: block;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="date"],
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    font-size: 11pt;
+    color: var(--text-dark);
+    background-color: #f8fafc;
+    margin-bottom: 15px;
+    transition: border-color 0.2s, background-color 0.2s;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: #94a3b8;
+    background-color: #ffffff;
+}
+
+button, .btn-action {
+    background-color: #0f172a; /* Bleu nuit / noir très élégant */
+    color: #ffffff;
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 12px 24px;
+    font-size: 11pt;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+button:hover, .btn-action:hover {
+    background-color: #1e293b;
+}
+
+/* Navigation de l'en-tête */
+.nav-bar {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 15px 25px;
+    margin-bottom: 30px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+}
+
+.btn-nav {
+    display: inline-block;
+    padding: 8px 16px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    font-size: 10pt;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-right: 8px;
+    background-color: #ffffff;
+    transition: all 0.2s;
+}
+
+.btn-nav:hover {
+    background-color: #f8fafc;
+    border-color: #cbd5e1;
+}
+
+.btn-nav.active {
+    background-color: #0f172a;
+    color: #ffffff;
+    border-color: #0f172a;
+}
+
+/* Notification de succès ou d'erreur */
+.notif {
+    padding: 15px;
+    background-color: #e0f2fe;
+    border-left: 4px solid #0284c7;
+    color: #0369a1;
+    border-radius: var(--radius-sm);
+    margin-bottom: 20px;
+    font-weight: 500;
+}

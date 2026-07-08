@@ -1,0 +1,33 @@
+<?php
+
+session_start();
+require_once 'db.php';
+
+if (!isset($_SESSION['user'])) { exit; }
+
+// Configuration des en-têtes pour forcer le téléchargement Excel / CSV
+header('Content-Type: text/csv; charset=utf-8');
+header('Content-Disposition: attachment; filename=rapport_stock_pharmacie_' . date('Y-m-d') . '.csv');
+
+// Ouvrir le flux de sortie
+$output = fopen('php://output', 'w');
+
+// Ajouter la ligne d'en-tête du tableau Excel (avec encodage pour les accents)
+fputcsv($output, ['Numero Lot', 'Designation', 'Categorie', 'Quantite', 'Prix Unitaire (CFA)', 'Valeur Stock (CFA)', 'Date Peremption']);
+
+// Récupérer les données
+$stmt = $pdo->query("SELECT * FROM medicaments ORDER BY nom ASC");
+while ($row = $stmt->fetch()) {
+    $valeur_stock = $row['quantite'] * $row['prix_unitaire'];
+    fputcsv($output, [
+        $row['num_lot'],
+        $row['nom'],
+        $row['categorie'],
+        $row['quantite'],
+        $row['prix_unitaire'],
+        $valeur_stock,
+        $row['date_peremption']
+    ]);
+}
+fclose($output);
+exit;
